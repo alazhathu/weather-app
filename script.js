@@ -16,7 +16,7 @@ function getCoordinates(city) {
     });
 }
 
-butt.addEventListener('click', function() {
+function checkWeather() {
   const cityInput = document.getElementById('cityInput');
   const city = cityInput.value;
   const result = document.getElementById('result');
@@ -33,4 +33,13 @@ butt.addEventListener('click', function() {
   }).catch(function(error) {
     result.textContent = error.message;
   });
+}
+
+butt.addEventListener('click', checkWeather);
+
+const cityInput = document.getElementById('cityInput');
+cityInput.addEventListener('keydown', function(event) {
+  if (event.key === 'Enter') {
+    checkWeather();
+  }
 });
