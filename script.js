@@ -22,14 +22,16 @@ function checkWeather() {
   const result = document.getElementById('result');
 
   getCoordinates(city).then(function(coords) {
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + coords.latitude + '&longitude=' + coords.longitude + '&current_weather=true')
-      .then(function(response) {
-        return response.json();
-      })
-      .then(function(data) {
-        const temp = data.current_weather.temperature;
-        result.textContent = 'Temperature: ' + temp + '°C';
-      });
+   fetch('https://api.open-meteo.com/v1/forecast?latitude=' + coords.latitude + '&longitude=' + coords.longitude + '&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=auto')
+  .then(function(response) {
+    return response.json();
+  })
+  .then(function(data) {
+    const temp = data.current_weather.temperature;
+    const high = data.daily.temperature_2m_max[0];
+    const low = data.daily.temperature_2m_min[0];
+    result.textContent = 'Temperature: ' + temp + '°C (High: ' + high + '°C, Low: ' + low + '°C)';
+  });
   }).catch(function(error) {
     result.textContent = error.message;
   });
