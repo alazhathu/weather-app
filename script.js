@@ -21,6 +21,11 @@ function checkWeather() {
   const city = cityInput.value;
   const result = document.getElementById('result');
 
+    if (city === "") {
+    result.textContent = "Please enter a city name";
+    return;
+  }
+
   getCoordinates(city).then(function(coords) {
    fetch('https://api.open-meteo.com/v1/forecast?latitude=' + coords.latitude + '&longitude=' + coords.longitude + '&current_weather=true&daily=temperature_2m_max,temperature_2m_min&timezone=auto')
   .then(function(response) {
