@@ -33,9 +33,20 @@ function checkWeather() {
   })
   .then(function(data) {
     const temp = data.current_weather.temperature;
-    const high = data.daily.temperature_2m_max[0];
-    const low = data.daily.temperature_2m_min[0];
-    result.textContent = 'Temperature: ' + temp + '°C (High: ' + high + '°C, Low: ' + low + '°C)';
+    result.textContent = 'Temperature: ' + temp + '°C';
+
+    const dates = data.daily.time;
+    const highs = data.daily.temperature_2m_max;
+    const lows = data.daily.temperature_2m_min;
+
+    const table = document.getElementById('forecastTable');
+    table.innerHTML = '<tr><th>Date</th><th>High</th><th>Low</th></tr>';
+    
+    for (let i = 0; i < dates.length; i++) {
+      const row = document.createElement('tr');
+  row.innerHTML = '<td>' + dates[i] + '</td><td>' + highs[i] + '</td><td>' + lows[i] + '</td>';
+  table.appendChild(row);
+    }
   });
   }).catch(function(error) {
     result.textContent = error.message;
