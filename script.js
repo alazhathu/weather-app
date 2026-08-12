@@ -1,6 +1,10 @@
 const butt = document.getElementById('chkBtn');
 console.log(butt);
 
+function toFahrenheit(celsius) {
+  return Math.round((celsius * 9/5) + 32);
+}
+
 function getCoordinates(city) {
   return fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + city)
     .then(function(response) {
@@ -33,7 +37,19 @@ function checkWeather() {
   })
   .then(function(data) {
     const temp = data.current_weather.temperature;
-    result.textContent = 'Temperature: ' + temp + '°C';
+
+    const fahrenheitToggle = document.getElementById('fahrenheitToggle');
+    
+    let displayTemp = temp;
+    let unit = '°C';
+
+    if (fahrenheitToggle.checked) {
+    displayTemp = toFahrenheit(temp);
+    unit = '°F';
+    }
+
+result.textContent = 'Temperature: ' + displayTemp + unit;
+    result.textContent = 'Temperature: ' + displayTemp + unit;
 
     const dates = data.daily.time;
     const highs = data.daily.temperature_2m_max;
@@ -42,11 +58,19 @@ function checkWeather() {
     const table = document.getElementById('forecastTable');
     table.innerHTML = '<tr><th>Date</th><th>High</th><th>Low</th></tr>';
     
-    for (let i = 0; i < dates.length; i++) {
-      const row = document.createElement('tr');
-  row.innerHTML = '<td>' + dates[i] + '</td><td>' + highs[i] + '</td><td>' + lows[i] + '</td>';
+for (let i = 0; i < dates.length; i++) {
+  let dayHigh = highs[i];
+  let dayLow = lows[i];
+
+  if (fahrenheitToggle.checked) {
+    dayHigh = toFahrenheit(dayHigh);
+    dayLow = toFahrenheit(dayLow);
+  }
+
+  const row = document.createElement('tr');
+  row.innerHTML = '<td>' + dates[i] + '</td><td>' + dayHigh + unit + '</td><td>' + dayLow + unit + '</td>';
   table.appendChild(row);
-    }
+}
   });
   }).catch(function(error) {
     result.textContent = error.message;
