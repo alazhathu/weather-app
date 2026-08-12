@@ -48,7 +48,6 @@ function checkWeather() {
     unit = '°F';
     }
 
-result.textContent = 'Temperature: ' + displayTemp + unit;
     result.textContent = 'Temperature: ' + displayTemp + unit;
 
     const dates = data.daily.time;
